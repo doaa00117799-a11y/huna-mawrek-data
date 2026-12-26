@@ -6,6 +6,7 @@
     "serviceType": "",
     "category": "",
     "phone": "",
+    "deliveryPhone": "",
     "location": "",
     "logoUrl": "",
     "mapUrl": "",
@@ -19,6 +20,7 @@
     "serviceType": "",
     "category": "",
     "phone": "",
+    "deliveryPhone": "",
     "location": "",
     "logoUrl": "",
     "mapUrl": "",
@@ -32,19 +34,7 @@
     "serviceType": "",
     "category": "",
     "phone": "",
-    "location": "",
-    "logoUrl": "",
-    "mapUrl": "",
-    "shamCashAccount": "",
-    "shamCashNote": ""
-  },
-  {
-    "id": "srv-4",
-    "title": "",
-    "sector": "",
-    "serviceType": "",
-    "category": "",
-    "phone": "",
+    "deliveryPhone": "",
     "location": "",
     "logoUrl": "",
     "mapUrl": "",
@@ -52,4 +42,3 @@
     "shamCashNote": ""
   }
 ]
-
