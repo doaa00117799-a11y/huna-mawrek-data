@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>هنا مورك — دليل خدمات مورك</title>
+  <script>
+    (function () {
+      function killSplash() {
+        var sp = document.getElementById("hm-splash");
+        if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
+      }
+      window.addEventListener("error", killSplash);
+      window.addEventListener("unhandledrejection", killSplash);
+      setTimeout(function () {
+        var sp = document.getElementById("hm-splash");
+        if (!sp) return;
+        sp.classList.add("hide");
+        setTimeout(killSplash, 450);
+      }, 2600);
+      setTimeout(killSplash, 4200);
+    })();
+  </script>
   <style>
     :root {
       --navy: #0f2942;
@@ -29,7 +46,6 @@
       padding-bottom: 44px;
     }
 
-    /* Splash Screen */
     #hm-splash {
       position: fixed;
       inset: 0;
@@ -41,44 +57,25 @@
       gap: 10px;
       background: radial-gradient(circle at 50% 35%, #123c63 0%, var(--navy-dark) 72%);
       color: #fff;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.45s ease;
     }
     #hm-splash.hide { opacity: 0; pointer-events: none; }
     .splash-logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.06);
+      width: 92px; height: 92px; border-radius: 26px;
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(94, 234, 212, 0.35);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 40px rgba(20, 184, 166, 0.25);
-      animation: splashPulse 1.5s ease-in-out infinite alternate;
-    }
-    @keyframes splashPulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.05); }
+      display: grid; place-items: center;
+      box-shadow: 0 0 36px rgba(20, 184, 166, 0.25);
     }
 
-    /* Fixed Morek Pin */
     .morek-pin {
-      position: fixed;
-      left: 0;
-      bottom: 24px;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-left: none;
+      position: fixed; left: 0; bottom: 24px; z-index: 60;
+      display: flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25); border-left: none;
       background: linear-gradient(135deg, var(--navy), var(--teal));
-      color: #fff;
-      padding: 9px 12px 9px 14px;
+      color: #fff; padding: 9px 12px 9px 14px;
       border-radius: 0 999px 999px 0;
-      box-shadow: 0 8px 20px rgba(15, 41, 66, 0.25);
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer;
     }
     .morek-pin .pin-dot {
       width: 24px; height: 24px; border-radius: 50%;
@@ -86,70 +83,37 @@
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-      color: #fff;
-      padding: 16px;
-      border-radius: 0 0 24px 24px;
-      box-shadow: 0 6px 18px rgba(15, 41, 66, 0.16);
+      color: #fff; padding: 16px; border-radius: 0 0 24px 24px;
     }
     header h1 { font-size: 1.25rem; font-weight: 800; }
     header small { color: #cbd5e1; font-size: 0.8rem; }
     #search {
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      border: none;
-      font-size: 0.95rem;
-      outline: none;
-      background: #fff;
-      color: var(--text);
+      width: 100%; margin-top: 10px; padding: 11px 16px;
+      border-radius: 999px; border: none; font-size: 0.95rem;
+      outline: none; background: #fff; color: var(--text);
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 14px 16px;
-      display: grid;
-      gap: 12px;
-    }
+    .container { max-width: 900px; margin: 0 auto; padding: 14px 16px; display: grid; gap: 12px; }
 
     .admin-card {
       background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-mid) 55%, var(--red-light) 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 14px 16px;
-      box-shadow: 0 10px 24px rgba(185, 28, 28, 0.25);
-    }
-    .admin-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      color: #fff; border-radius: 22px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .admin-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; }
     .app-logo-slot {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.94);
-      display: grid; place-items: center; flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94); color: var(--navy);
+      display: grid; place-items: center; font-weight: 900;
     }
-
     .shamcash-logo-btn {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(255, 255, 255, 0.96); color: var(--navy);
-      border: none; border-radius: 999px; padding: 5px 12px 5px 7px;
-      font-size: 0.8rem; font-weight: 800; cursor: pointer; max-width: 100%;
+      border: none; border-radius: 999px; padding: 6px 12px;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
     }
-    .shamcash-mark {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: #fff; display: grid; place-items: center; flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-    }
-    .shamcash-mark svg { width: 22px; height: 22px; display: block; }
     .shamcash-code-pill {
       direction: ltr; font-family: monospace; font-size: 0.74rem;
       background: #f1f5f9; padding: 2px 8px; border-radius: 999px;
@@ -172,9 +136,7 @@
     }
     .panel.active { display: grid; }
 
-    .gateway-steps {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;
-    }
+    .gateway-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
     label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
     select, textarea, input[type="text"] {
       width: 100%; padding: 10px 14px; border-radius: 14px;
@@ -204,7 +166,7 @@
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { background: #f1f5f9; color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
     .logo-slot {
-      width: 60px; height: 60px; border-radius: 18px; border: 1px dashed #cbd5e1;
+      width: 58px; height: 58px; border-radius: 16px; border: 1px dashed #cbd5e1;
       background: #f8fafc; display: grid; place-items: center; color: var(--muted);
       font-size: 0.78rem; font-weight: 700; flex-shrink: 0; overflow: hidden;
     }
@@ -219,11 +181,8 @@
       background: #f8fafc; border: 1px solid var(--border); color: var(--navy);
       padding: 9px 6px; border-radius: 14px; font-size: 0.8rem; font-weight: 800;
       text-decoration: none; text-align: center; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
     }
     .icon-btn.disabled { opacity: 0.45; pointer-events: none; }
-    .card-sc-btn { background: #fff; border: 1px solid #cbd5e1; padding: 6px; }
-    .card-sc-btn svg { width: 22px; height: 22px; display: block; }
 
     .btn {
       border: none; border-radius: 999px; padding: 10px 14px;
@@ -254,15 +213,15 @@
 <body>
   <div id="hm-splash" aria-hidden="true">
     <div class="splash-logo">
-      <svg viewBox="0 0 120 120" fill="none" width="66" height="66">
+      <svg viewBox="0 0 120 120" fill="none" width="60" height="60">
         <defs>
-          <linearGradient id="hmSplashGrad" x1="15" y1="95" x2="105" y2="20" gradientUnits="userSpaceOnUse">
+          <linearGradient id="hmGrad" x1="15" y1="95" x2="105" y2="20" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#0ea5e9" />
             <stop offset="55%" stop-color="#14b8a6" />
             <stop offset="100%" stop-color="#34d399" />
           </linearGradient>
         </defs>
-        <path d="M22 88V46c0-10 14-14 21-5l17 22 17-22c7-9 21-5 21 5v42" stroke="url(#hmSplashGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22 88V46c0-10 14-14 21-5l17 22 17-22c7-9 21-5 21 5v42" stroke="url(#hmGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M60 18c-11 0-20 9-20 20 0 15 20 33 20 33s20-18 20-33c0-11-9-20-20-20Zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" fill="#2dd4bf" />
       </svg>
     </div>
@@ -284,39 +243,15 @@
 
   <main class="container">
     <section class="admin-card">
-      <div class="admin-top">
-        <div class="admin-brand">
-          <div class="app-logo-slot" title="إدارة هنا مورك">
-            <svg viewBox="0 0 24 24" fill="none" width="26" height="26" aria-hidden="true">
-              <path d="M12 3L4 6.5v5.5c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V6.5L12 3Z" fill="#0f2942"/>
-              <path d="M9 12.2l2 2 4.2-4.4" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <span>إدارة التطبيق — هنا مورك</span>
-        </div>
-
-        <button type="button" class="shamcash-logo-btn" id="admin-shamcash-logo-btn" title="نسخ رمز شام كاش وفتح الحساب">
-          <span class="shamcash-mark" aria-hidden="true">
-            <svg viewBox="0 0 100 100">
-              <defs>
-                <linearGradient id="scBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6b8cff"/>
-                  <stop offset="100%" stop-color="#2c4ec7"/>
-                </linearGradient>
-                <linearGradient id="scTeal" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#1d7c8a"/>
-                  <stop offset="100%" stop-color="#45b5a8"/>
-                </linearGradient>
-              </defs>
-              <path d="M44 10 L86 35 L86 58 L60 72 L47 64 L68 52 L44 38 Z" fill="url(#scBlue)"/>
-              <path d="M56 90 L14 65 L14 42 L40 28 L53 36 L32 48 L56 62 Z" fill="url(#scTeal)"/>
-            </svg>
-          </span>
-          <span>شام كاش</span>
-          <span class="shamcash-code-pill">...923d</span>
-          <small id="sc-copy-feedback" style="color:#64748b;">نسخ</small>
-        </button>
+      <div class="admin-brand">
+        <div class="app-logo-slot">✓</div>
+        <span>إدارة التطبيق — هنا مورك</span>
       </div>
+      <button type="button" class="shamcash-logo-btn" id="admin-shamcash-logo-btn">
+        <span>شام كاش</span>
+        <span class="shamcash-code-pill">...923d</span>
+        <small id="sc-copy-feedback">نسخ</small>
+      </button>
     </section>
 
     <nav class="seg-tabs" id="main-tabs">
@@ -436,7 +371,6 @@
         <strong>موقع مورك والمناطق المحيطة</strong>
         <button type="button" class="btn btn-soft" id="close-map-modal">إغلاق</button>
       </div>
-      <small>اختر موقعاً مثبتاً لفتحه مباشرة في الخرائط:</small>
       <div style="display:grid;gap:8px;">
         <a class="btn btn-navy" href="https://maps.google.com/?q=35.377,36.713" target="_blank" rel="noopener">مركز مدينة مورك (35.377, 36.713)</a>
         <a class="btn btn-teal" href="https://maps.google.com/?q=35.390,36.680" target="_blank" rel="noopener">محور كفرزيتا — توسعة مستقبلية</a>
@@ -447,45 +381,229 @@
 
   <script>
     (function () {
-      const ADMIN_SHAMCASH_CODE = "8c8131a4546e626188d6988b1788923d";
-      const SHAMCASH_APP_SCHEME = `shamcash://pay?account=${encodeURIComponent(ADMIN_SHAMCASH_CODE)}`;
-      const REMOTE_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/services.json";
-      const PULSE_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/pulse.json";
-      const DB_URL = "";
+      var ADMIN_CODE = "8c8131a4546e626188d6988b1788923d";
+      var SHAMCASH_URL = "shamcash://pay?account=" + encodeURIComponent(ADMIN_CODE);
+      var SERVICES_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/services.json";
+      var PULSE_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/pulse.json";
 
-      const COMMERCIAL_CATEGORIES = [
+      var COMMERCIAL_CATEGORIES = [
         "ألبسة", "أحذية", "مكياج واكسسوارات", "مكتبة", "تصوير", "منظفات",
         "مفروشات", "حلويات ومعجنات", "مطاعم", "بزورية", "محطات وقود",
         "مغاسل سيارات", "مكاتب عقارية", "محلات الصرافة", "أدوات منزلية وكهربائية",
         "طاحونة", "معصرة زيتون"
       ];
 
-      const SHAMCASH_SVG = `
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="scBlueCard" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#6b8cff"/>
-              <stop offset="100%" stop-color="#2c4ec7"/>
-            </linearGradient>
-            <linearGradient id="scTealCard" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#1d7c8a"/>
-              <stop offset="100%" stop-color="#45b5a8"/>
-            </linearGradient>
-          </defs>
-          <path d="M44 10 L86 35 L86 58 L60 72 L47 64 L68 52 L44 38 Z" fill="url(#scBlueCard)"/>
-          <path d="M56 90 L14 65 L14 42 L40 28 L53 36 L32 48 L56 62 Z" fill="url(#scTealCard)"/>
-        </svg>
-      `;
-
-      const PUBLIC_CONTACTS = [
+      var PUBLIC_CONTACTS = [
         { name: "البلدية", service: "خدمات بلدية", phone: "", address: "مورك — العنوان المثبت" },
         { name: "مخفر الشرطة", service: "أمن عام", phone: "", address: "مورك — العنوان المثبت" },
         { name: "الدفاع المدني", service: "طوارئ وإنقاذ", phone: "", address: "مورك — العنوان المثبت" },
         { name: "المستوصف", service: "رعاية صحية", phone: "", address: "مورك — العنوان المثبت" }
       ];
 
-      let services = [];
+      var services = [];
 
-      // Splash dismissal (~3s total)
-      setTimeout(() => {
-        const sp = document.get
+      function byId(id) { return document.getElementById(id); }
+
+      function triggerShamCash(code, feedbackEl) {
+        var target = (code || ADMIN_CODE).trim();
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(target); } catch (e) {}
+        if (feedbackEl) {
+          var prev = feedbackEl.textContent;
+          feedbackEl.textContent = "تم";
+          setTimeout(function () { feedbackEl.textContent = prev; }, 1500);
+        }
+        var timer = setTimeout(function () {
+          alert("تم نسخ رمز شام كاش. افتح تطبيق شام كاش لإتمام التحويل (500 ل.س جديدة).");
+        }, 900);
+        window.addEventListener("blur", function () { clearTimeout(timer); }, { once: true });
+        window.location.href = SHAMCASH_URL;
+      }
+
+      var mainTabs = byId("main-tabs");
+      if (mainTabs) {
+        mainTabs.addEventListener("click", function (e) {
+          var btn = e.target.closest(".seg-btn");
+          if (!btn) return;
+          var tab = btn.getAttribute("data-tab");
+          var btns = document.querySelectorAll(".seg-btn");
+          for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i] === btn);
+          var panels = document.querySelectorAll(".panel");
+          for (var j = 0; j < panels.length; j++) panels[j].classList.toggle("active", panels[j].id === "tab-" + tab);
+        });
+      }
+
+      var scBtn = byId("admin-shamcash-logo-btn");
+      if (scBtn) {
+        scBtn.addEventListener("click", function () {
+          triggerShamCash(ADMIN_CODE, byId("sc-copy-feedback"));
+        });
+      }
+
+      var sectorSel = byId("sector-select");
+      var typeSel = byId("service-type-select");
+      var catWrap = byId("category-step-wrap");
+      var catSel = byId("category-select");
+      var subTabsBox = byId("commercial-subtabs");
+      var chipsBox = byId("commercial-chips");
+      var nameSel = byId("service-name-select");
+
+      if (catSel) {
+        catSel.innerHTML = '<option value="">اختر التصنيف</option>' + COMMERCIAL_CATEGORIES.map(function (c) {
+          return '<option value="' + c + '">' + c + "</option>";
+        }).join("");
+      }
+      if (chipsBox) {
+        chipsBox.innerHTML = COMMERCIAL_CATEGORIES.map(function (c) {
+          return '<button type="button" class="sub-tab-chip" data-cat="' + c + '">' + c + "</button>";
+        }).join("");
+      }
+
+      function syncCommercialUI() {
+        var isComm = !!(typeSel && !typeSel.disabled && typeSel.value === "محال تجارية");
+        if (catWrap) catWrap.style.display = isComm ? "block" : "none";
+        if (catSel) catSel.disabled = !isComm;
+        if (subTabsBox) subTabsBox.classList.toggle("open", isComm);
+        if (!isComm && catSel) catSel.value = "";
+        var chips = document.querySelectorAll("#commercial-chips .sub-tab-chip");
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].classList.toggle("active", isComm && catSel && chips[i].getAttribute("data-cat") === catSel.value);
+        }
+      }
+
+      function populateServiceNames() {
+        if (!nameSel) return;
+        var matches = services.filter(function (s) {
+          return (!sectorSel || !sectorSel.value || s.sector === sectorSel.value) &&
+            (!typeSel || !typeSel.value || s.serviceType === typeSel.value) &&
+            (!catSel || !catSel.value || s.category === catSel.value) && s.title;
+        });
+        nameSel.innerHTML = '<option value="">' + (matches.length ? "اختر الخدمة" : "بانتظار التحديث") + "</option>" +
+          matches.map(function (s) { return '<option value="' + s.id + '">' + s.title + "</option>"; }).join("");
+      }
+
+      function renderDirectory() {
+        var box = byId("public-directory");
+        if (!box) return;
+        box.innerHTML = PUBLIC_CONTACTS.map(function (c) {
+          return '<article class="card"><strong>' + c.name + '</strong><small>الخدمة: ' + c.service + '</small><div class="address-box">العنوان: ' + c.address + '</div>' +
+            (c.phone ? '<a class="btn btn-navy" href="tel:' + c.phone + '">اتصال</a>' : '<span class="icon-btn disabled">رقم التواصل</span>') + '</article>';
+        }).join("");
+      }
+
+      function renderServices() {
+        var box = byId("services-list");
+        if (!box) return;
+        var q = (byId("search") ? byId("search").value : "").trim().toLowerCase();
+        var filtered = services.filter(function (s) {
+          if (sectorSel && sectorSel.value && s.sector !== sectorSel.value) return false;
+          if (typeSel && typeSel.value && s.serviceType !== typeSel.value) return false;
+          if (typeSel && typeSel.value === "محال تجارية" && catSel && catSel.value && s.category !== catSel.value) return false;
+          if (nameSel && nameSel.value && String(s.id) !== String(nameSel.value)) return false;
+          if (q && ((s.title || "") + " " + (s.sector || "") + " " + (s.serviceType || "") + " " + (s.category || "") + " " + (s.location || "")).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        var rows = filtered.length ? filtered : [{}, {}, {}];
+        box.innerHTML = rows.map(function (s) {
+          var phone = (s.phone || "").replace(/[^\d]/g, "");
+          var delivery = (s.deliveryPhone || "").replace(/[^\d]/g, "");
+          var mapLink = s.mapUrl || "https://maps.google.com/?q=35.377,36.713";
+          var sc = s.shamCashAccount || ADMIN_CODE;
+          return (
+            '<article class="card">' +
+              '<div class="card-top"><div><h3>' + (s.title || "") + '</h3><div class="tags"><span class="tag">' + (s.sector || "القطاع") + '</span><span class="tag">' + (s.serviceType || "الخدمة") + '</span>' + (s.category ? '<span class="tag">' + s.category + '</span>' : "") + (delivery ? '<span class="tag">ديليفري</span>' : "") + '</div></div><div class="logo-slot">' + (s.logoUrl ? '<img src="' + s.logoUrl + '" alt="">' : "لوغو") + '</div></div>' +
+              '<div class="address-box">' + (s.location || "") + '</div>' +
+              '<div class="icon-actions">' +
+                '<a class="icon-btn ' + (phone ? "" : "disabled") + '" href="tel:' + phone + '">📞</a>' +
+                '<a class="icon-btn ' + (phone ? "" : "disabled") + '" href="https://wa.me/' + phone + '" target="_blank" rel="noopener">💬</a>' +
+                '<a class="icon-btn" href="' + mapLink + '" target="_blank" rel="noopener">📍</a>' +
+                '<button type="button" class="icon-btn card-sc-btn" data-sc="' + sc + '">شام كاش</button>' +
+                '<a class="icon-btn ' + (delivery ? "" : "disabled") + '" href="tel:' + delivery + '">🚚</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      if (sectorSel) sectorSel.addEventListener("change", function () {
+        if (typeSel) { typeSel.disabled = !sectorSel.value; if (!sectorSel.value) typeSel.value = ""; }
+        syncCommercialUI();
+        if (nameSel) nameSel.disabled = !(typeSel && typeSel.value);
+        populateServiceNames(); renderServices();
+      });
+      if (typeSel) typeSel.addEventListener("change", function () {
+        syncCommercialUI();
+        if (nameSel) nameSel.disabled = !typeSel.value;
+        populateServiceNames(); renderServices();
+      });
+      if (catSel) catSel.addEventListener("change", function () {
+        syncCommercialUI(); populateServiceNames(); renderServices();
+      });
+      if (chipsBox) chipsBox.addEventListener("click", function (e) {
+        var ch = e.target.closest(".sub-tab-chip");
+        if (!ch || !catSel) return;
+        catSel.value = ch.getAttribute("data-cat");
+        syncCommercialUI(); populateServiceNames(); renderServices();
+      });
+      if (nameSel) nameSel.addEventListener("change", renderServices);
+      if (byId("search")) byId("search").addEventListener("input", renderServices);
+
+      var servicesList = byId("services-list");
+      if (servicesList) servicesList.addEventListener("click", function (e) {
+        var btn = e.target.closest(".card-sc-btn");
+        if (btn) triggerShamCash(btn.getAttribute("data-sc") || ADMIN_CODE, null);
+      });
+
+      var modal = byId("map-modal");
+      if (byId("open-map-modal")) byId("open-map-modal").addEventListener("click", function () { modal.classList.add("open"); });
+      if (byId("close-map-modal")) byId("close-map-modal").addEventListener("click", function () { modal.classList.remove("open"); });
+
+      function readMsgs(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; } }
+      function writeMsgs(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {} }
+      function initChat(btnId, inpId, boxId, key) {
+        var btn = byId(btnId), inp = byId(inpId), box = byId(boxId);
+        if (!btn || !inp || !box) return;
+        function draw() {
+          var msgs = readMsgs(key);
+          box.innerHTML = msgs.length ? msgs.map(function (m) { return '<div class="msg">' + m + '</div>'; }).join("") : '<div class="msg" style="color:var(--muted);">لا توجد رسائل بعد.</div>';
+        }
+        btn.addEventListener("click", function () {
+          var v = inp.value.trim();
+          if (!v) return;
+          var arr = readMsgs(key); arr.push(v); writeMsgs(key, arr);
+          inp.value = ""; draw();
+        });
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") btn.click(); });
+        draw();
+      }
+
+      renderDirectory();
+      renderServices();
+      initChat("send-public-chat", "public-chat-input", "public-chat-box", "hm_pub_chat");
+      initChat("send-private-chat", "private-chat-input", "private-chat-box", "hm_priv_chat");
+
+      fetch(SERVICES_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (d) { if (Array.isArray(d)) { services = d; populateServiceNames(); renderServices(); } })
+        .catch(function () {});
+
+      fetch(PULSE_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (p) {
+          var sum = byId("pulse-summary"), notices = byId("admin-notices");
+          if (!p || !p.weather || !p.adhan) {
+            if (sum) sum.textContent = "بانتظار رفع ملف pulse.json إلى المستودع لتفعيل التحديث المباشر.";
+            return;
+          }
+          var fx = p.fx && p.fx.rates ? "USD: " + (p.fx.rates.USD || "—") + " | TRY: " + (p.fx.rates.TRY || "—") + " | SAR: " + (p.fx.rates.SAR || "—") : "—";
+          var holidays = Array.isArray(p.holidays) && p.holidays.length ? p.holidays.join(" • ") : "—";
+          if (sum) sum.textContent = "الطقس: " + (p.weather.summary || "—") + " (" + (p.weather.temp || "—") + ") • الأذان: الفجر " + p.adhan.fajr + "، الظهر " + p.adhan.dhuhr + "، العصر " + p.adhan.asr + "، المغرب " + p.adhan.maghrib + "، العشاء " + p.adhan.isha + " • الصرف: " + fx + " • العطل: " + holidays;
+          if (notices) notices.textContent = ((p.adminNotice || "") + " " + (p.adminPrivateMessage ? "— " + p.adminPrivateMessage : "")).trim() || notices.textContent;
+        })
+        .catch(function () {
+          var sum = byId("pulse-summary");
+          if (sum) sum.textContent = "بانتظار رفع ملف pulse.json إلى المستودع لتفعيل التحديث المباشر.";
+        });
+    })();
+  </script>
+</body>
+</html>
