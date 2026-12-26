@@ -1,1 +1,55 @@
-[]
+[
+  {
+    "id": "srv-1",
+    "title": "",
+    "sector": "",
+    "serviceType": "",
+    "category": "",
+    "phone": "",
+    "location": "",
+    "logoUrl": "",
+    "mapUrl": "",
+    "shamCashAccount": "",
+    "shamCashNote": ""
+  },
+  {
+    "id": "srv-2",
+    "title": "",
+    "sector": "",
+    "serviceType": "",
+    "category": "",
+    "phone": "",
+    "location": "",
+    "logoUrl": "",
+    "mapUrl": "",
+    "shamCashAccount": "",
+    "shamCashNote": ""
+  },
+  {
+    "id": "srv-3",
+    "title": "",
+    "sector": "",
+    "serviceType": "",
+    "category": "",
+    "phone": "",
+    "location": "",
+    "logoUrl": "",
+    "mapUrl": "",
+    "shamCashAccount": "",
+    "shamCashNote": ""
+  },
+  {
+    "id": "srv-4",
+    "title": "",
+    "sector": "",
+    "serviceType": "",
+    "category": "",
+    "phone": "",
+    "location": "",
+    "logoUrl": "",
+    "mapUrl": "",
+    "shamCashAccount": "",
+    "shamCashNote": ""
+  }
+]
+
