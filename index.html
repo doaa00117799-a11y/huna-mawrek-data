@@ -28,27 +28,25 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 86px;
+      padding-bottom: 92px;
     }
 
-    /* دبوس موقع مورك على اليسار */
     .morek-pin {
       position: fixed;
       left: 0;
-      top: 43%;
-      transform: translateY(-50%);
+      bottom: 76px;
       z-index: 60;
       display: flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-left: none;
       background: linear-gradient(135deg, var(--navy), var(--teal));
       color: #fff;
-      padding: 10px 12px 10px 14px;
+      padding: 9px 12px 9px 14px;
       border-radius: 0 999px 999px 0;
       box-shadow: 0 8px 20px rgba(15, 41, 66, 0.25);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -98,7 +96,6 @@
       gap: 12px;
     }
 
-    /* بطاقة الإدارة بتدرجات الأحمر */
     .admin-card {
       background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-mid) 55%, var(--red-light) 100%);
       color: #fff;
@@ -122,62 +119,77 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .app-logo-slot {
       width: 42px;
       height: 42px;
       border-radius: 14px;
-      background: rgba(255,255,255,0.18);
-      border: 1px dashed rgba(255,255,255,0.55);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px dashed rgba(255, 255, 255, 0.55);
       display: grid;
       place-items: center;
       font-size: 0.72rem;
       font-weight: 800;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .app-logo-slot img { width: 100%; height: 100%; object-fit: cover; }
 
-    .shamcash-chip {
-      display: flex;
+    .shamcash-logo-btn {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0,0,0,0.24);
-      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 999px;
+      padding: 6px 12px 6px 8px;
       font-size: 0.78rem;
-      font-weight: 700;
-      max-width: 100%;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .shamcash-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shamcash-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
 
     .admin-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn, button {
       border: none;
       border-radius: 999px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
+      padding: 10px 10px;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
       text-align: center;
+      white-space: nowrap;
     }
 
-    .btn-dark { background: rgba(0,0,0,0.26); color: #fff; }
+    .btn-dark { background: rgba(0, 0, 0, 0.26); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-teal { background: var(--teal); color: #fff; }
     .btn-soft { background: var(--teal-soft); color: var(--teal); }
 
-    /* شريط التبويب المستدير */
     .seg-tabs {
       background: var(--card);
       border: 1px solid var(--border);
@@ -188,7 +200,15 @@
       gap: 6px;
     }
 
-    .seg-btn { background: transparent; color: var(--muted); border-radius: 16px; }
+    .seg-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 16px;
+      white-space: normal;
+      line-height: 1.3;
+      padding: 8px 6px;
+    }
+
     .seg-btn.active { background: var(--teal-soft); color: var(--teal); }
 
     .panel {
@@ -206,6 +226,14 @@
       gap: 8px;
     }
 
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
     select, textarea, input[type="text"] {
       width: 100%;
       padding: 10px 14px;
@@ -219,7 +247,6 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 
-    /* بطاقة الخدمة الفارغة */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -270,8 +297,17 @@
       color: var(--navy);
       padding: 9px 6px;
       border-radius: 14px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .card-sc-btn {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #c2410c;
     }
 
     .icon-btn.disabled { opacity: 0.45; pointer-events: none; }
@@ -290,7 +326,6 @@
 
     .msg { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
 
-    /* نافذة خريطة مورك والمناطق المحيطة */
     .modal {
       position: fixed;
       inset: 0;
@@ -343,26 +378,25 @@
   </header>
 
   <main class="container">
-    <!-- بطاقة الإدارة الثابتة بتدرجات الأحمر -->
     <section class="admin-card">
       <div class="admin-top">
         <div class="admin-brand">
           <div class="app-logo-slot" id="app-logo-slot">لوغو</div>
           <span>إدارة التطبيق — هنا مورك</span>
         </div>
-        <div class="shamcash-chip">
-          <span>شام كاش: <bdi id="admin-shamcash">8c8131a4546e626188d6988b1788923d</bdi></span>
-          <button type="button" class="btn-soft" style="padding:4px 10px;font-size:0.74rem;" id="copy-admin-sc">نسخ</button>
-        </div>
+        <button type="button" class="shamcash-logo-btn" id="admin-shamcash-logo-btn" title="نسخ رمز شام كاش وفتح الحساب">
+          <span class="shamcash-mark">ش</span>
+          <span>شام كاش</span>
+          <small id="sc-copy-feedback" style="opacity:0.85;">نسخ</small>
+        </button>
       </div>
       <div class="admin-actions">
-        <button type="button" class="btn-dark" id="open-admin-chat">💬 تواصل داخل التطبيق</button>
-        <a class="btn btn-dark" href="tel:963988656376">📞 اتصال بالإدارة</a>
+        <button type="button" class="btn-dark" id="open-admin-chat">تواصل داخل التطبيق</button>
+        <a class="btn btn-dark" href="tel:963988656376">اتصال بالإدارة</a>
         <a class="btn btn-wa" href="https://wa.me/963988656376?text=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%87%D9%86%D8%A7%20%D9%85%D9%88%D8%B1%D9%83%20(%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20500%20%D9%84.%D8%B3%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9)" target="_blank" rel="noopener">واتساب الإدارة</a>
       </div>
     </section>
 
-    <!-- شريط التبويب المستدير -->
     <nav class="seg-tabs">
       <button class="seg-btn active" data-tab="details">التفاصيل</button>
       <button class="seg-btn" data-tab="services">الخدمات</button>
@@ -370,7 +404,6 @@
       <button class="seg-btn" data-tab="pulse">النشرة والمحادثات</button>
     </nav>
 
-    <!-- تبويب التفاصيل: بوابة متدرجة للقطاعات ثم الخدمة ثم التصنيف ثم الاسم -->
     <section class="panel" id="tab-details">
       <div class="gateway-steps">
         <div>
@@ -424,33 +457,30 @@
       </div>
     </section>
 
-    <!-- تبويب الخدمات: بطاقات فارغة جاهزة للتعبئة -->
     <section class="panel" id="tab-services" style="display:none;">
       <div id="services-list" style="display:grid;gap:12px;"></div>
     </section>
 
-    <!-- تبويب الفهرس العام -->
     <section class="panel" id="tab-directory" style="display:none;">
       <strong>الفهرس العام لجهات التواصل الخدمية</strong>
       <div class="grid-2" id="public-directory"></div>
     </section>
 
-    <!-- النشرة المحدثة، الإشعارات، الرسائل الخاصة، والمحادثات -->
     <section class="panel" id="tab-pulse" style="display:none;">
       <div class="grid-2">
         <div class="card">
-          <strong>🌤️ النشرة المحدثة — مورك</strong>
-          <small>الطقس: بانتظار الربط المباشر • الأذان: محلي • أسعار الصرف: محدثة يدوياً • العطل الرسمية: تقويم العام</small>
+          <strong>النشرة المحدثة — مورك</strong>
+          <small id="pulse-summary">بانتظار تحميل النشرة...</small>
         </div>
         <div class="card">
-          <strong>🔔 إشعارات ورسائل الإدارة</strong>
+          <strong>إشعارات ورسائل الإدارة</strong>
           <small id="admin-notices">رسوم إضافة الخدمة عبر شام كاش: 500 ل.س جديدة.</small>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <strong>💬 محادثة عامة للتطبيق</strong>
+          <strong>محادثة عامة للتطبيق</strong>
           <div class="chat-box" id="public-chat-box"></div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="public-chat-input" placeholder="اكتب في المحادثة العامة..." />
@@ -459,7 +489,7 @@
         </div>
 
         <div class="card">
-          <strong>🔒 محادثة خاصة (مع المنشأة / الإدارة)</strong>
+          <strong>محادثة خاصة (مع المنشأة / الإدارة)</strong>
           <div class="chat-box" id="private-chat-box"></div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="private-chat-input" placeholder="رسالة خاصة..." />
@@ -470,11 +500,10 @@
     </section>
   </main>
 
-  <!-- نافذة موقع مورك والمناطق المحيطة المثبتة -->
   <div class="modal" id="map-modal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>📍 موقع مورك والمناطق المحيطة</strong>
+        <strong>موقع مورك والمناطق المحيطة</strong>
         <button type="button" class="btn-soft" id="close-map-modal">إغلاق</button>
       </div>
       <small>اختر موقعاً مثبتاً لفتحه مباشرة في الخرائط:</small>
@@ -492,7 +521,13 @@
   </div>
 
   <script>
+    const ADMIN_SHAMCASH_CODE = "8c8131a4546e626188d6988b1788923d";
+    const SHAMCASH_APP_SCHEME = `shamcash://pay?account=${encodeURIComponent(ADMIN_SHAMCASH_CODE)}`;
     const REMOTE_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/services.json";
+    const PULSE_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/pulse.json";
+    // ضع رابط Firebase Realtime Database هنا لتفعيل المحادثة السحابية بين الأجهزة
+    const DB_URL = "";
+
     const PUBLIC_CONTACTS = [
       { name: "البلدية", service: "خدمات بلدية", phone: "", address: "مورك — العنوان المثبت" },
       { name: "مخفر الشرطة", service: "أمن عام", phone: "", address: "مورك — العنوان المثبت" },
@@ -502,7 +537,25 @@
 
     let services = [];
 
-    // التبويبات
+    async function triggerShamCash(code, feedbackEl) {
+      const targetCode = (code || ADMIN_SHAMCASH_CODE).trim();
+      try { await navigator.clipboard?.writeText(targetCode); } catch {}
+      if (feedbackEl) {
+        const oldText = feedbackEl.textContent;
+        feedbackEl.textContent = "تم";
+        setTimeout(() => (feedbackEl.textContent = oldText), 1500);
+      }
+      const fallbackTimer = setTimeout(() => {
+        alert("تم نسخ رمز شام كاش. افتح تطبيق شام كاش لإتمام التحويل (500 ل.س جديدة).");
+      }, 900);
+      window.addEventListener("blur", () => clearTimeout(fallbackTimer), { once: true });
+      window.location.href = SHAMCASH_APP_SCHEME;
+    }
+
+    document.getElementById("admin-shamcash-logo-btn").addEventListener("click", () => {
+      triggerShamCash(ADMIN_SHAMCASH_CODE, document.getElementById("sc-copy-feedback"));
+    });
+
     document.querySelectorAll(".seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
@@ -514,7 +567,6 @@
       });
     });
 
-    // بوابة التفاصيل المتدرجة
     const sectorSel = document.getElementById("sector-select");
     const typeSel = document.getElementById("service-type-select");
     const catSel = document.getElementById("category-select");
@@ -579,7 +631,7 @@
         const phone = (s.phone || "").replace(/[^\d]/g, "");
         const delivery = (s.deliveryPhone || "").replace(/[^\d]/g, "");
         const mapLink = s.mapUrl || "https://maps.google.com/?q=35.377,36.713";
-        const sc = s.shamCashAccount || document.getElementById("admin-shamcash").textContent.trim();
+        const sc = s.shamCashAccount || ADMIN_SHAMCASH_CODE;
 
         return `
           <article class="card">
@@ -590,7 +642,7 @@
                   <span class="tag">${s.sector || "القطاع"}</span>
                   <span class="tag">${s.serviceType || "الخدمة"}</span>
                   <span class="tag">${s.category || "التصنيف"}</span>
-                  ${delivery ? `<span class="tag">🚚 ديليفري</span>` : ""}
+                  ${delivery ? `<span class="tag">ديليفري</span>` : ""}
                 </div>
               </div>
               <div class="logo-slot">${s.logoUrl ? `<img src="${s.logoUrl}" alt="">` : "لوغو"}</div>
@@ -600,7 +652,7 @@
               <a class="icon-btn ${phone ? "" : "disabled"}" href="tel:${phone}">📞</a>
               <a class="icon-btn ${phone ? "" : "disabled"}" href="https://wa.me/${phone}" target="_blank" rel="noopener">💬</a>
               <a class="icon-btn" href="${mapLink}" target="_blank" rel="noopener">📍</a>
-              <button type="button" class="icon-btn" onclick="copyText('${sc}')">💳</button>
+              <button type="button" class="icon-btn card-sc-btn" data-sc="${sc}" title="شام كاش">ش</button>
               <a class="icon-btn ${delivery ? "" : "disabled"}" href="tel:${delivery}">🚚</a>
             </div>
           </article>
@@ -608,48 +660,68 @@
       }).join("");
     }
 
-    function copyText(txt) {
-      navigator.clipboard?.writeText(txt).catch(() => {});
-    }
-
-    document.getElementById("copy-admin-sc").addEventListener("click", () => {
-      copyText(document.getElementById("admin-shamcash").textContent.trim());
+    document.getElementById("services-list").addEventListener("click", (e) => {
+      const btn = e.target.closest(".card-sc-btn");
+      if (!btn) return;
+      triggerShamCash(btn.dataset.sc || ADMIN_SHAMCASH_CODE, btn);
     });
 
-    // نافذة الخريطة
     const modal = document.getElementById("map-modal");
     document.getElementById("open-map-modal").addEventListener("click", () => modal.classList.add("open"));
     document.getElementById("close-map-modal").addEventListener("click", () => modal.classList.remove("open"));
 
-    // محادثات محلية (قابلة للربط بخادم حقيقي)
-    function bindChat(inputId, boxId, key) {
-      const box = document.getElementById(boxId);
-      const load = () => {
-        const msgs = JSON.parse(localStorage.getItem(key) || "[]");
-        box.innerHTML = msgs.map(m => `<div class="msg">${m}</div>`).join("");
-      };
-      document.getElementById(inputId).addEventListener("keydown", e => {
-        if (e.key === "Enter") send(inputId, key, load);
-      });
-      load();
-      return load;
+    function getPrivateRoomId() {
+      let id = localStorage.getItem("hm_priv_room");
+      if (!id) {
+        id = "room_" + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem("hm_priv_room", id);
+      }
+      return id;
     }
 
-    function send(inputId, key, reload) {
+    async function loadChat(path, boxId, localKey) {
+      const box = document.getElementById(boxId);
+      let msgs = [];
+      if (DB_URL) {
+        try {
+          const res = await fetch(`${DB_URL}/${path}.json`);
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            msgs = Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0)).map(m => m.text || "");
+          }
+        } catch {}
+      }
+      if (!msgs.length) {
+        msgs = JSON.parse(localStorage.getItem(localKey) || "[]");
+      }
+      box.innerHTML = msgs.map(m => `<div class="msg">${m}</div>`).join("");
+    }
+
+    async function sendChat(inputId, path, localKey, boxId) {
       const inp = document.getElementById(inputId);
       const val = inp.value.trim();
       if (!val) return;
-      const msgs = JSON.parse(localStorage.getItem(key) || "[]");
+      const msgs = JSON.parse(localStorage.getItem(localKey) || "[]");
       msgs.push(val);
-      localStorage.setItem(key, JSON.stringify(msgs));
+      localStorage.setItem(localKey, JSON.stringify(msgs));
+      if (DB_URL) {
+        try {
+          await fetch(`${DB_URL}/${path}.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: val, ts: Date.now() })
+          });
+        } catch {}
+      }
       inp.value = "";
-      reload();
+      loadChat(path, boxId, localKey);
     }
 
-    const reloadPub = bindChat("public-chat-input", "public-chat-box", "hm_pub_chat");
-    const reloadPriv = bindChat("private-chat-input", "private-chat-box", "hm_priv_chat");
-    document.getElementById("send-public-chat").addEventListener("click", () => send("public-chat-input", "hm_pub_chat", reloadPub));
-    document.getElementById("send-private-chat").addEventListener("click", () => send("private-chat-input", "hm_priv_chat", reloadPriv));
+    const privPath = `chats/private/${getPrivateRoomId()}`;
+    document.getElementById("send-public-chat").addEventListener("click", () => sendChat("public-chat-input", "chats/public", "hm_pub_chat", "public-chat-box"));
+    document.getElementById("send-private-chat").addEventListener("click", () => sendChat("private-chat-input", privPath, "hm_priv_chat", "private-chat-box"));
+    document.getElementById("public-chat-input").addEventListener("keydown", e => { if (e.key === "Enter") sendChat("public-chat-input", "chats/public", "hm_pub_chat", "public-chat-box"); });
+    document.getElementById("private-chat-input").addEventListener("keydown", e => { if (e.key === "Enter") sendChat("private-chat-input", privPath, "hm_priv_chat", "private-chat-box"); });
 
     const openChatTab = () => document.querySelector('.seg-btn[data-tab="pulse"]').click();
     document.getElementById("open-admin-chat").addEventListener("click", openChatTab);
@@ -664,8 +736,32 @@
       renderServices();
     }
 
+    async function loadPulse() {
+      try {
+        const res = await fetch(`${PULSE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const p = await res.json();
+        const fx = p.fx?.rates ? `USD: ${p.fx.rates.USD || "—"} | TRY: ${p.fx.rates.TRY || "—"} | SAR: ${p.fx.rates.SAR || "—"}` : "—";
+        const holidays = Array.isArray(p.holidays) && p.holidays.length ? p.holidays.join(" • ") : "—";
+        const summary = document.getElementById("pulse-summary");
+        if (summary && p.weather && p.adhan) {
+          summary.textContent =
+            `الطقس: ${p.weather.summary || "—"} (${p.weather.temp || "—"}) • ` +
+            `الأذان: الفجر ${p.adhan.fajr}، الظهر ${p.adhan.dhuhr}، العصر ${p.adhan.asr}، المغرب ${p.adhan.maghrib}، العشاء ${p.adhan.isha} • ` +
+            `الصرف: ${fx} • العطل: ${holidays}`;
+        }
+        const notices = document.getElementById("admin-notices");
+        if (notices) {
+          notices.textContent = `${p.adminNotice || ""} ${p.adminPrivateMessage ? "— " + p.adminPrivateMessage : ""}`.trim();
+        }
+      } catch {}
+    }
+
     renderDirectory();
     loadServices();
+    loadPulse();
+    loadChat("chats/public", "public-chat-box", "hm_pub_chat");
+    loadChat(privPath, "private-chat-box", "hm_priv_chat");
   </script>
 </body>
 </html>
