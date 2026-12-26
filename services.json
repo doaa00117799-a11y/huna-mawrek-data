@@ -1,0 +1,80 @@
+[
+  {
+    "id": "srv-001",
+    "title": "أزياء الشام",
+    "sector": "الحي الجنوبي",
+    "serviceType": "محال تجارية",
+    "category": "ألبسة",
+    "location": "الشارع الرئيسي — قرب الساحة، مورك",
+    "phone": "963900000001",
+    "deliveryPhone": "",
+    "mapUrl": "https://maps.google.com/?q=35.377,36.713",
+    "logoUrl": "",
+    "shamCashAccount": ""
+  },
+  {
+    "id": "srv-002",
+    "title": "مطعم الياسمين",
+    "sector": "الحي الشرقي",
+    "serviceType": "محال تجارية",
+    "category": "مطاعم",
+    "location": "مدخل الحي الشرقي، مورك",
+    "phone": "963900000002",
+    "deliveryPhone": "963900000003",
+    "mapUrl": "https://maps.google.com/?q=35.379,36.718",
+    "logoUrl": "",
+    "shamCashAccount": ""
+  },
+  {
+    "id": "srv-003",
+    "title": "معصرة زيتون البركة",
+    "sector": "الحي الغربي",
+    "serviceType": "محال تجارية",
+    "category": "معصرة زيتون",
+    "location": "الأطراف الغربية، مورك",
+    "phone": "963900000004",
+    "deliveryPhone": "",
+    "mapUrl": "https://maps.google.com/?q=35.375,36.705",
+    "logoUrl": "",
+    "shamCashAccount": ""
+  },
+  {
+    "id": "srv-004",
+    "title": "صيدلية النور",
+    "sector": "الحي الشمالي",
+    "serviceType": "صيدليات",
+    "category": "",
+    "location": "شارع المركز الصحي، مورك",
+    "phone": "963900000005",
+    "deliveryPhone": "963900000006",
+    "mapUrl": "https://maps.google.com/?q=35.382,36.712",
+    "logoUrl": "",
+    "shamCashAccount": ""
+  },
+  {
+    "id": "srv-005",
+    "title": "فرن مورك الآلي",
+    "sector": "الحي الجنوبي",
+    "serviceType": "أفران",
+    "category": "",
+    "location": "الحي الجنوبي — الشارع العام",
+    "phone": "963900000007",
+    "deliveryPhone": "",
+    "mapUrl": "https://maps.google.com/?q=35.374,36.714",
+    "logoUrl": "",
+    "shamCashAccount": ""
+  },
+  {
+    "id": "srv-006",
+    "title": "طوارئ مورك الموحد",
+    "sector": "أخرى",
+    "serviceType": "أرقام خدمة",
+    "category": "",
+    "location": "نطاق مدينة مورك والمحيط",
+    "phone": "",
+    "deliveryPhone": "",
+    "mapUrl": "https://maps.google.com/?q=35.377,36.713",
+    "logoUrl": "",
+    "shamCashAccount": ""
+  }
+]
