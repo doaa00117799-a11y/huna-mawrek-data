@@ -209,7 +209,7 @@
 
     .gateway-steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 8px;
     }
 
@@ -230,6 +230,40 @@
       font-size: 0.9rem;
       background: #fff;
       color: var(--text);
+    }
+
+    .sub-tabs-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: none;
+      gap: 8px;
+    }
+
+    .sub-tabs-box.open { display: grid; }
+
+    .sub-tabs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sub-tab-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-tab-chip.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
@@ -414,38 +448,46 @@
             <option value="أخرى">أخرى</option>
           </select>
         </div>
+
         <div>
           <label>2. الخدمة</label>
           <select id="service-type-select" disabled>
             <option value="">اختر الخدمة</option>
-            <option value="خدمية">خدمية</option>
-            <option value="تعليمية">تعليمية</option>
-            <option value="طبية">طبية</option>
-            <option value="اجتماعية">اجتماعية</option>
-            <option value="ترفيهية">ترفيهية</option>
+            <option value="محال تجارية">محال تجارية</option>
+            <option value="صيدليات">صيدليات</option>
+            <option value="صالات أفراح">صالات أفراح</option>
+            <option value="بقالية">بقالية</option>
+            <option value="معاهد">معاهد</option>
+            <option value="أفران">أفران</option>
+            <option value="سوبر ماركت">سوبر ماركت</option>
+            <option value="مراكز الغاز">مراكز الغاز</option>
+            <option value="مدارس">مدارس</option>
+            <option value="مساجد">مساجد</option>
+            <option value="خدمة الانترنت والجوال">خدمة الانترنت والجوال</option>
+            <option value="ورشات عمل">ورشات عمل</option>
+            <option value="أرقام خدمة">أرقام خدمة</option>
+            <option value="سوق الفستق">سوق الفستق</option>
           </select>
         </div>
-        <div>
-          <label>3. تصنيف الخدمة</label>
+
+        <div id="category-step-wrap" style="display:none;">
+          <label>3. تصنيف المحال التجارية</label>
           <select id="category-select" disabled>
             <option value="">اختر التصنيف</option>
-            <option value="مطاعم">مطاعم</option>
-            <option value="محطات وقود">محطات وقود</option>
-            <option value="بقالية">بقالية</option>
-            <option value="محال تجارية">محال تجارية</option>
-            <option value="مدارس">مدارس</option>
-            <option value="جوامع">جوامع</option>
-            <option value="نقاط طبية">نقاط طبية</option>
-            <option value="صالونات حلاقة">صالونات حلاقة</option>
-            <option value="خدمات أخرى">خدمات أخرى</option>
           </select>
         </div>
+
         <div>
           <label>4. اسم الخدمة</label>
           <select id="service-name-select" disabled>
             <option value="">بانتظار التحديث</option>
           </select>
         </div>
+      </div>
+
+      <div class="sub-tabs-box" id="commercial-subtabs">
+        <strong>تصنيفات المحال التجارية</strong>
+        <div class="sub-tabs-grid" id="commercial-chips"></div>
       </div>
 
       <div>
@@ -519,6 +561,26 @@
     const PULSE_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/pulse.json";
     const DB_URL = "";
 
+    const COMMERCIAL_CATEGORIES = [
+      "ألبسة",
+      "أحذية",
+      "مكياج واكسسوارات",
+      "مكتبة",
+      "تصوير",
+      "منظفات",
+      "مفروشات",
+      "حلويات ومعجنات",
+      "مطاعم",
+      "بزورية",
+      "محطات وقود",
+      "مغاسل سيارات",
+      "مكاتب عقارية",
+      "محلات الصرافة",
+      "أدوات منزلية وكهربائية",
+      "طاحونة",
+      "معصرة زيتون"
+    ];
+
     const SHAMCASH_SVG = `
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <defs>
@@ -554,56 +616,4 @@
         setTimeout(() => (feedbackEl.textContent = oldText), 1500);
       }
       const fallbackTimer = setTimeout(() => {
-        alert("تم نسخ رمز شام كاش. افتح تطبيق شام كاش لإتمام التحويل (500 ل.س جديدة).");
-      }, 900);
-      window.addEventListener("blur", () => clearTimeout(fallbackTimer), { once: true });
-      window.location.href = SHAMCASH_APP_SCHEME;
-    }
-
-    document.getElementById("admin-shamcash-logo-btn").addEventListener("click", () => {
-      triggerShamCash(ADMIN_SHAMCASH_CODE, document.getElementById("sc-copy-feedback"));
-    });
-
-    document.querySelectorAll(".seg-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        ["details", "services", "directory", "pulse"].forEach(id => {
-          document.getElementById(`tab-${id}`).style.display = id === tab ? "grid" : "none";
-        });
-      });
-    });
-
-    const sectorSel = document.getElementById("sector-select");
-    const typeSel = document.getElementById("service-type-select");
-    const catSel = document.getElementById("category-select");
-    const nameSel = document.getElementById("service-name-select");
-
-    sectorSel.addEventListener("change", () => {
-      typeSel.disabled = !sectorSel.value;
-      catSel.disabled = true;
-      nameSel.disabled = true;
-      renderServices();
-    });
-    typeSel.addEventListener("change", () => {
-      catSel.disabled = !typeSel.value;
-      nameSel.disabled = true;
-      renderServices();
-    });
-    catSel.addEventListener("change", () => {
-      nameSel.disabled = !catSel.value;
-      populateServiceNames();
-      renderServices();
-    });
-    nameSel.addEventListener("change", renderServices);
-    document.getElementById("search").addEventListener("input", renderServices);
-
-    function populateServiceNames() {
-      const matches = services.filter(s =>
-        (!sectorSel.value || s.sector === sectorSel.value) &&
-        (!typeSel.value || s.serviceType === typeSel.value) &&
-        (!catSel.value || s.category === catSel.value) &&
-        s.title
-      );
-      nameSel.innerHTML = `<option value="">
+        alert("تم نسخ رمز شام كاش. افتح تطبيق شام كاش لإتمام التح
