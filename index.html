@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هنا مورك — دليل خدمات مورك</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-dark: #091a2b;
+      --teal: #0d9488;
+      --teal-soft: #e6f4f1;
+      --bg: #f3f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+      --red-dark: #7f1d1d;
+      --red-mid: #b91c1c;
+      --red-light: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 86px;
+    }
+
+    /* دبوس موقع مورك على اليسار */
+    .morek-pin {
+      position: fixed;
+      left: 0;
+      top: 43%;
+      transform: translateY(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-left: none;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #fff;
+      padding: 10px 12px 10px 14px;
+      border-radius: 0 999px 999px 0;
+      box-shadow: 0 8px 20px rgba(15, 41, 66, 0.25);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .morek-pin .pin-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 16px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 6px 18px rgba(15, 41, 66, 0.16);
+    }
+
+    .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .brand small { color: #cbd5e1; font-size: 0.8rem; }
+
+    #search {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* بطاقة الإدارة بتدرجات الأحمر */
+    .admin-card {
+      background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-mid) 55%, var(--red-light) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(185, 28, 28, 0.25);
+    }
+
+    .admin-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .app-logo-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.18);
+      border: 1px dashed rgba(255,255,255,0.55);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      overflow: hidden;
+    }
+
+    .app-logo-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .shamcash-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.24);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      max-width: 100%;
+    }
+
+    .shamcash-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .admin-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn, button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-dark { background: rgba(0,0,0,0.26); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-soft { background: var(--teal-soft); color: var(--teal); }
+
+    /* شريط التبويب المستدير */
+    .seg-tabs {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn { background: transparent; color: var(--muted); border-radius: 16px; }
+    .seg-btn.active { background: var(--teal-soft); color: var(--teal); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .gateway-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+    /* بطاقة الخدمة الفارغة */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .card-top h3 { margin: 0 0 6px; font-size: 1rem; color: var(--navy); min-height: 22px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #f1f5f9; color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+
+    .logo-slot {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .address-box {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .icon-actions {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 9px 6px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .icon-btn.disabled { opacity: 0.45; pointer-events: none; }
+
+    .chat-box {
+      max-height: 200px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .msg { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
+
+    /* نافذة خريطة مورك والمناطق المحيطة */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 43, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body>
+  <button class="morek-pin" id="open-map-modal" type="button">
+    <span class="pin-dot">📍</span>
+    <span>مورك</span>
+  </button>
+
+  <header>
+    <div class="brand">
+      <h1>هنا مورك</h1>
+      <small>دليل خدمات مورك والمناطق المحيطة</small>
+    </div>
+    <input id="search" type="search" placeholder="ابحث عن خدمة، قطاع، أو تصنيف..." />
+  </header>
+
+  <main class="container">
+    <!-- بطاقة الإدارة الثابتة بتدرجات الأحمر -->
+    <section class="admin-card">
+      <div class="admin-top">
+        <div class="admin-brand">
+          <div class="app-logo-slot" id="app-logo-slot">لوغو</div>
+          <span>إدارة التطبيق — هنا مورك</span>
+        </div>
+        <div class="shamcash-chip">
+          <span>شام كاش: <bdi id="admin-shamcash">8c8131a4546e626188d6988b1788923d</bdi></span>
+          <button type="button" class="btn-soft" style="padding:4px 10px;font-size:0.74rem;" id="copy-admin-sc">نسخ</button>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button type="button" class="btn-dark" id="open-admin-chat">💬 تواصل داخل التطبيق</button>
+        <a class="btn btn-dark" href="tel:963988656376">📞 اتصال بالإدارة</a>
+        <a class="btn btn-wa" href="https://wa.me/963988656376?text=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%87%D9%86%D8%A7%20%D9%85%D9%88%D8%B1%D9%83%20(%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20500%20%D9%84.%D8%B3%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9)" target="_blank" rel="noopener">واتساب الإدارة</a>
+      </div>
+    </section>
+
+    <!-- شريط التبويب المستدير -->
+    <nav class="seg-tabs">
+      <button class="seg-btn active" data-tab="details">التفاصيل</button>
+      <button class="seg-btn" data-tab="services">الخدمات</button>
+      <button class="seg-btn" data-tab="directory">الفهرس</button>
+      <button class="seg-btn" data-tab="pulse">النشرة والمحادثات</button>
+    </nav>
+
+    <!-- تبويب التفاصيل: بوابة متدرجة للقطاعات ثم الخدمة ثم التصنيف ثم الاسم -->
+    <section class="panel" id="tab-details">
+      <div class="gateway-steps">
+        <div>
+          <label>1. القطاع</label>
+          <select id="sector-select">
+            <option value="">اختر القطاع</option>
+            <option value="الحي الجنوبي">الحي الجنوبي</option>
+            <option value="الحي الشرقي">الحي الشرقي</option>
+            <option value="الحي الغربي">الحي الغربي</option>
+            <option value="الحي الشمالي">الحي الشمالي</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label>2. الخدمة</label>
+          <select id="service-type-select" disabled>
+            <option value="">اختر الخدمة</option>
+            <option value="خدمية">خدمية</option>
+            <option value="تعليمية">تعليمية</option>
+            <option value="طبية">طبية</option>
+            <option value="اجتماعية">اجتماعية</option>
+            <option value="ترفيهية">ترفيهية</option>
+          </select>
+        </div>
+        <div>
+          <label>3. تصنيف الخدمة</label>
+          <select id="category-select" disabled>
+            <option value="">اختر التصنيف</option>
+            <option value="مطاعم">مطاعم</option>
+            <option value="محطات وقود">محطات وقود</option>
+            <option value="بقالية">بقالية</option>
+            <option value="محال تجارية">محال تجارية</option>
+            <option value="مدارس">مدارس</option>
+            <option value="جوامع">جوامع</option>
+            <option value="نقاط طبية">نقاط طبية</option>
+            <option value="صالونات حلاقة">صالونات حلاقة</option>
+            <option value="خدمات أخرى">خدمات أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label>4. اسم الخدمة</label>
+          <select id="service-name-select" disabled>
+            <option value="">بانتظار التحديث</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label>مربع نص لإضافة نصوص / ملاحظات</label>
+        <textarea id="custom-note-text" rows="2" placeholder="اكتب نصاً أو ملاحظة إضافية هنا..."></textarea>
+      </div>
+    </section>
+
+    <!-- تبويب الخدمات: بطاقات فارغة جاهزة للتعبئة -->
+    <section class="panel" id="tab-services" style="display:none;">
+      <div id="services-list" style="display:grid;gap:12px;"></div>
+    </section>
+
+    <!-- تبويب الفهرس العام -->
+    <section class="panel" id="tab-directory" style="display:none;">
+      <strong>الفهرس العام لجهات التواصل الخدمية</strong>
+      <div class="grid-2" id="public-directory"></div>
+    </section>
+
+    <!-- النشرة المحدثة، الإشعارات، الرسائل الخاصة، والمحادثات -->
+    <section class="panel" id="tab-pulse" style="display:none;">
+      <div class="grid-2">
+        <div class="card">
+          <strong>🌤️ النشرة المحدثة — مورك</strong>
+          <small>الطقس: بانتظار الربط المباشر • الأذان: محلي • أسعار الصرف: محدثة يدوياً • العطل الرسمية: تقويم العام</small>
+        </div>
+        <div class="card">
+          <strong>🔔 إشعارات ورسائل الإدارة</strong>
+          <small id="admin-notices">رسوم إضافة الخدمة عبر شام كاش: 500 ل.س جديدة.</small>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <strong>💬 محادثة عامة للتطبيق</strong>
+          <div class="chat-box" id="public-chat-box"></div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="public-chat-input" placeholder="اكتب في المحادثة العامة..." />
+            <button type="button" class="btn-navy" id="send-public-chat">إرسال</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>🔒 محادثة خاصة (مع المنشأة / الإدارة)</strong>
+          <div class="chat-box" id="private-chat-box"></div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="private-chat-input" placeholder="رسالة خاصة..." />
+            <button type="button" class="btn-teal" id="send-private-chat">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة موقع مورك والمناطق المحيطة المثبتة -->
+  <div class="modal" id="map-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>📍 موقع مورك والمناطق المحيطة</strong>
+        <button type="button" class="btn-soft" id="close-map-modal">إغلاق</button>
+      </div>
+      <small>اختر موقعاً مثبتاً لفتحه مباشرة في الخرائط:</small>
+      <div style="display:grid;gap:8px;">
+        <a class="btn btn-navy" href="https://maps.google.com/?q=35.377,36.713" target="_blank" rel="noopener">مركز مدينة مورك (35.377, 36.713)</a>
+        <a class="btn btn-teal" href="https://maps.google.com/?q=35.390,36.680" target="_blank" rel="noopener">محور كفرزيتا — توسعة مستقبلية</a>
+        <a class="btn btn-teal" href="https://maps.google.com/?q=35.355,36.735" target="_blank" rel="noopener">المناطق الشرقية والجنوبية المحيطة</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <button type="button" class="btn-navy" style="flex:1;" id="bottom-chat-btn">تواصل داخل التطبيق</button>
+    <a class="btn btn-wa" style="flex:1;" href="https://wa.me/963988656376" target="_blank" rel="noopener">واتساب الإدارة</a>
+  </div>
+
+  <script>
+    const REMOTE_URL = "https://doaa00117799-a11y.github.io/huna-mawrek-data/services.json";
+    const PUBLIC_CONTACTS = [
+      { name: "البلدية", service: "خدمات بلدية", phone: "", address: "مورك — العنوان المثبت" },
+      { name: "مخفر الشرطة", service: "أمن عام", phone: "", address: "مورك — العنوان المثبت" },
+      { name: "الدفاع المدني", service: "طوارئ وإنقاذ", phone: "", address: "مورك — العنوان المثبت" },
+      { name: "المستوصف", service: "رعاية صحية", phone: "", address: "مورك — العنوان المثبت" }
+    ];
+
+    let services = [];
+
+    // التبويبات
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["details", "services", "directory", "pulse"].forEach(id => {
+          document.getElementById(`tab-${id}`).style.display = id === tab ? "grid" : "none";
+        });
+      });
+    });
+
+    // بوابة التفاصيل المتدرجة
+    const sectorSel = document.getElementById("sector-select");
+    const typeSel = document.getElementById("service-type-select");
+    const catSel = document.getElementById("category-select");
+    const nameSel = document.getElementById("service-name-select");
+
+    sectorSel.addEventListener("change", () => {
+      typeSel.disabled = !sectorSel.value;
+      catSel.disabled = true;
+      nameSel.disabled = true;
+      renderServices();
+    });
+    typeSel.addEventListener("change", () => {
+      catSel.disabled = !typeSel.value;
+      nameSel.disabled = true;
+      renderServices();
+    });
+    catSel.addEventListener("change", () => {
+      nameSel.disabled = !catSel.value;
+      populateServiceNames();
+      renderServices();
+    });
+    nameSel.addEventListener("change", renderServices);
+    document.getElementById("search").addEventListener("input", renderServices);
+
+    function populateServiceNames() {
+      const matches = services.filter(s =>
+        (!sectorSel.value || s.sector === sectorSel.value) &&
+        (!typeSel.value || s.serviceType === typeSel.value) &&
+        (!catSel.value || s.category === catSel.value) &&
+        s.title
+      );
+      nameSel.innerHTML = `<option value="">${matches.length ? "اختر الخدمة" : "بانتظار التحديث"}</option>` +
+        matches.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
+    }
+
+    function renderDirectory() {
+      document.getElementById("public-directory").innerHTML = PUBLIC_CONTACTS.map(c => `
+        <article class="card">
+          <strong>${c.name}</strong>
+          <small>الخدمة: ${c.service}</small>
+          <div class="address-box">العنوان: ${c.address}</div>
+          <div style="display:flex;gap:8px;">
+            ${c.phone ? `<a class="btn btn-navy" style="flex:1;" href="tel:${c.phone}">اتصال</a>` : `<span class="btn btn-soft icon-btn disabled" style="flex:1;">رقم التواصل</span>`}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderServices() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const filtered = services.filter(s => {
+        if (sectorSel.value && s.sector !== sectorSel.value) return false;
+        if (typeSel.value && s.serviceType !== typeSel.value) return false;
+        if (catSel.value && s.category !== catSel.value) return false;
+        if (nameSel.value && String(s.id) !== String(nameSel.value)) return false;
+        if (q && !`${s.title || ""} ${s.sector || ""} ${s.category || ""} ${s.location || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const list = filtered.length ? filtered : [{}, {}, {}];
+      document.getElementById("services-list").innerHTML = list.map(s => {
+        const phone = (s.phone || "").replace(/[^\d]/g, "");
+        const delivery = (s.deliveryPhone || "").replace(/[^\d]/g, "");
+        const mapLink = s.mapUrl || "https://maps.google.com/?q=35.377,36.713";
+        const sc = s.shamCashAccount || document.getElementById("admin-shamcash").textContent.trim();
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3>${s.title || ""}</h3>
+                <div class="tags">
+                  <span class="tag">${s.sector || "القطاع"}</span>
+                  <span class="tag">${s.serviceType || "الخدمة"}</span>
+                  <span class="tag">${s.category || "التصنيف"}</span>
+                  ${delivery ? `<span class="tag">🚚 ديليفري</span>` : ""}
+                </div>
+              </div>
+              <div class="logo-slot">${s.logoUrl ? `<img src="${s.logoUrl}" alt="">` : "لوغو"}</div>
+            </div>
+            <div class="address-box">${s.location || ""}</div>
+            <div class="icon-actions">
+              <a class="icon-btn ${phone ? "" : "disabled"}" href="tel:${phone}">📞</a>
+              <a class="icon-btn ${phone ? "" : "disabled"}" href="https://wa.me/${phone}" target="_blank" rel="noopener">💬</a>
+              <a class="icon-btn" href="${mapLink}" target="_blank" rel="noopener">📍</a>
+              <button type="button" class="icon-btn" onclick="copyText('${sc}')">💳</button>
+              <a class="icon-btn ${delivery ? "" : "disabled"}" href="tel:${delivery}">🚚</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).catch(() => {});
+    }
+
+    document.getElementById("copy-admin-sc").addEventListener("click", () => {
+      copyText(document.getElementById("admin-shamcash").textContent.trim());
+    });
+
+    // نافذة الخريطة
+    const modal = document.getElementById("map-modal");
+    document.getElementById("open-map-modal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("close-map-modal").addEventListener("click", () => modal.classList.remove("open"));
+
+    // محادثات محلية (قابلة للربط بخادم حقيقي)
+    function bindChat(inputId, boxId, key) {
+      const box = document.getElementById(boxId);
+      const load = () => {
+        const msgs = JSON.parse(localStorage.getItem(key) || "[]");
+        box.innerHTML = msgs.map(m => `<div class="msg">${m}</div>`).join("");
+      };
+      document.getElementById(inputId).addEventListener("keydown", e => {
+        if (e.key === "Enter") send(inputId, key, load);
+      });
+      load();
+      return load;
+    }
+
+    function send(inputId, key, reload) {
+      const inp = document.getElementById(inputId);
+      const val = inp.value.trim();
+      if (!val) return;
+      const msgs = JSON.parse(localStorage.getItem(key) || "[]");
+      msgs.push(val);
+      localStorage.setItem(key, JSON.stringify(msgs));
+      inp.value = "";
+      reload();
+    }
+
+    const reloadPub = bindChat("public-chat-input", "public-chat-box", "hm_pub_chat");
+    const reloadPriv = bindChat("private-chat-input", "private-chat-box", "hm_priv_chat");
+    document.getElementById("send-public-chat").addEventListener("click", () => send("public-chat-input", "hm_pub_chat", reloadPub));
+    document.getElementById("send-private-chat").addEventListener("click", () => send("private-chat-input", "hm_priv_chat", reloadPriv));
+
+    const openChatTab = () => document.querySelector('.seg-btn[data-tab="pulse"]').click();
+    document.getElementById("open-admin-chat").addEventListener("click", openChatTab);
+    document.getElementById("bottom-chat-btn").addEventListener("click", openChatTab);
+
+    async function loadServices() {
+      try {
+        const res = await fetch(`${REMOTE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (Array.isArray(data)) services = data;
+      } catch { services = []; }
+      renderServices();
+    }
+
+    renderDirectory();
+    loadServices();
+  </script>
+</body>
+</html>
