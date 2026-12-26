@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هنا مورك</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #07192c; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 35%, #123c63 0%, #091d33 58%, #061322 100%);
+      animation: splashFadeOut 0.55s ease 2.45s forwards;
+    }
+
+    .splash-inner {
+      text-align: center;
+      color: #fff;
+      padding: 24px;
+      animation: splashEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .logo-wrap {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 22px;
+      border-radius: 36px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      box-shadow: 0 0 45px rgba(20, 184, 166, 0.22);
+      animation: logoPulse 1.6s ease-in-out 0.4s infinite alternate;
+    }
+
+    .logo-wrap svg { width: 104px; height: 104px; }
+
+    .splash-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .splash-sub {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .splash-tag {
+      font-size: 0.85rem;
+      color: #5eead4;
+      opacity: 0.9;
+    }
+
+    @keyframes splashEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes logoPulse {
+      from { transform: scale(1); box-shadow: 0 0 32px rgba(20, 184, 166, 0.18); }
+      to   { transform: scale(1.045); box-shadow: 0 0 60px rgba(45, 212, 191, 0.38); }
+    }
+
+    @keyframes splashFadeOut {
+      to { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="logo-wrap">
+        <svg viewBox="0 0 120 120" fill="none">
+          <defs>
+            <linearGradient id="hmGrad" x1="15" y1="95" x2="105" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0ea5e9" />
+              <stop offset="55%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#34d399" />
+            </linearGradient>
+          </defs>
+          <path d="M22 88V46c0-10 14-14 21-5l17 22 17-22c7-9 21-5 21 5v42" stroke="url(#hmGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M60 18c-11 0-20 9-20 20 0 15 20 33 20 33s20-18 20-33c0-11-9-20-20-20Zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" fill="#2dd4bf" />
+        </svg>
+      </div>
+      <div class="splash-title">هنا مورك</div>
+      <div class="splash-sub">كل ما تحتاجه، هنا في خدمتك</div>
+      <div class="splash-tag">بوابتك للخدمات والوصول في مكان واحد</div>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(function () {
+      var s = document.getElementById("splash");
+      if (s && s.parentNode) s.parentNode.removeChild(s);
+    }, 3000);
+  </script>
+</body>
+</html>
