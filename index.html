@@ -4,23 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>هنا مورك — دليل خدمات مورك</title>
-  <script>
-    (function () {
-      function killSplash() {
-        var sp = document.getElementById("hm-splash");
-        if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
-      }
-      window.addEventListener("error", killSplash);
-      window.addEventListener("unhandledrejection", killSplash);
-      setTimeout(function () {
-        var sp = document.getElementById("hm-splash");
-        if (!sp) return;
-        sp.classList.add("hide");
-        setTimeout(killSplash, 450);
-      }, 2600);
-      setTimeout(killSplash, 4200);
-    })();
-  </script>
   <style>
     :root {
       --navy: #0f2942;
@@ -44,28 +27,6 @@
       background: var(--bg);
       color: var(--text);
       padding-bottom: 44px;
-    }
-
-    #hm-splash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: radial-gradient(circle at 50% 35%, #123c63 0%, var(--navy-dark) 72%);
-      color: #fff;
-      transition: opacity 0.45s ease;
-    }
-    #hm-splash.hide { opacity: 0; pointer-events: none; }
-    .splash-logo {
-      width: 92px; height: 92px; border-radius: 26px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      display: grid; place-items: center;
-      box-shadow: 0 0 36px rgba(20, 184, 166, 0.25);
     }
 
     .morek-pin {
@@ -211,25 +172,6 @@
   </style>
 </head>
 <body>
-  <div id="hm-splash" aria-hidden="true">
-    <div class="splash-logo">
-      <svg viewBox="0 0 120 120" fill="none" width="60" height="60">
-        <defs>
-          <linearGradient id="hmGrad" x1="15" y1="95" x2="105" y2="20" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#0ea5e9" />
-            <stop offset="55%" stop-color="#14b8a6" />
-            <stop offset="100%" stop-color="#34d399" />
-          </linearGradient>
-        </defs>
-        <path d="M22 88V46c0-10 14-14 21-5l17 22 17-22c7-9 21-5 21 5v42" stroke="url(#hmGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M60 18c-11 0-20 9-20 20 0 15 20 33 20 33s20-18 20-33c0-11-9-20-20-20Zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" fill="#2dd4bf" />
-      </svg>
-    </div>
-    <div style="font-size:1.9rem;font-weight:900;">هنا مورك</div>
-    <div style="color:#cbd5e1;font-size:0.95rem;">كل ما تحتاجه، هنا في خدمتك</div>
-    <div style="color:#5eead4;font-size:0.82rem;">بوابتك للخدمات والوصول في مكان واحد</div>
-  </div>
-
   <button class="morek-pin" id="open-map-modal" type="button">
     <span class="pin-dot">📍</span>
     <span>مورك</span>
@@ -555,45 +497,4 @@
 
       var modal = byId("map-modal");
       if (byId("open-map-modal")) byId("open-map-modal").addEventListener("click", function () { modal.classList.add("open"); });
-      if (byId("close-map-modal")) byId("close-map-modal").addEventListener("click", function () { modal.classList.remove("open"); });
-
-      function readMsgs(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; } }
-      function writeMsgs(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {} }
-      function initChat(btnId, inpId, boxId, key) {
-        var btn = byId(btnId), inp = byId(inpId), box = byId(boxId);
-        if (!btn || !inp || !box) return;
-        function draw() {
-          var msgs = readMsgs(key);
-          box.innerHTML = msgs.length ? msgs.map(function (m) { return '<div class="msg">' + m + '</div>'; }).join("") : '<div class="msg" style="color:var(--muted);">لا توجد رسائل بعد.</div>';
-        }
-        btn.addEventListener("click", function () {
-          var v = inp.value.trim();
-          if (!v) return;
-          var arr = readMsgs(key); arr.push(v); writeMsgs(key, arr);
-          inp.value = ""; draw();
-        });
-        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") btn.click(); });
-        draw();
-      }
-
-      renderDirectory();
-      renderServices();
-      initChat("send-public-chat", "public-chat-input", "public-chat-box", "hm_pub_chat");
-      initChat("send-private-chat", "private-chat-input", "private-chat-box", "hm_priv_chat");
-
-      fetch(SERVICES_URL + "?t=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : []; })
-        .then(function (d) { if (Array.isArray(d)) { services = d; populateServiceNames(); renderServices(); } })
-        .catch(function () {});
-
-      fetch(PULSE_URL + "?t=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (p) {
-          var sum = byId("pulse-summary"), notices = byId("admin-notices");
-          if (!p || !p.weather || !p.adhan) {
-            if (sum) sum.textContent = "بانتظار رفع ملف pulse.json إلى المستودع لتفعيل التحديث المباشر.";
-            return;
-          }
-          var fx = p.fx && p.fx.rates ? "USD: " + (p.fx.rates.USD || "—") + " | TRY: " + (p.fx.rates.TRY || "—") + " | SAR: " + (p.fx.rates.SAR || "—") : "—";
-          var holidays = Array.isArray(p.holidays) && p.holidays.length ? p.holidays.join(" • ") : "—";
-          if (sum) sum.textContent = "الطقس: " + (p.weather.summary || "—") + " (" + (p.weather.temp || "—") + ") • الأذان: الفجر " + p.adhan.fajr + "، الظهر " + p.adhan.dhuhr + "، العصر " + p.adhan.asr + "، المغرب " + p.adhan.maghrib + "، العشاء " + p.adhan.isha + " • الصرف: " + fx + " • العطل
+      if (byId("close-map-modal")) byId("close
