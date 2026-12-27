@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هنا مورك — دليل الخدمات</title>
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --secondary: #10b981;
+      --dark: #0f172a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--dark); }
+    header {
+      background: linear-gradient(135deg, var(--dark), #0b3b52);
+      color: #fff; padding: 14px; position: sticky; top: 0; z-index: 20;
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pin-select {
+      background: var(--secondary); color: #fff; border: none;
+      border-radius: 999px; padding: 6px 12px; font-weight: 700;
+    }
+    .daily-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-top: 10px; font-size: 12px;
+    }
+    .daily-chip {
+      background: rgba(255,255,255,0.14); padding: 6px 8px; border-radius: 8px;
+      text-align: center;
+    }
+    .admin-card {
+      margin: 12px; padding: 12px; border-radius: 14px;
+      background: #7f1d1d; color: #fff;
+    }
+    .badge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .logo-box {
+      background: #fff; color: var(--dark); padding: 6px 10px;
+      border-radius: 10px; font-weight: 700; font-size: 13px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 0 12px 10px;
+    }
+    .tab-btn {
+      padding: 10px 6px; border: 1px solid var(--border); background: #fff;
+      border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: #dcfce7; border-color: var(--secondary); color: #065f46; }
+    .panel { display: none; padding: 0 12px 90px; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    select, textarea, input {
+      width: 100%; padding: 9px; border: 1px solid var(--border);
+      border-radius: 10px; margin-top: 4px; background: #fff;
+    }
+    .stars button {
+      background: none; border: none; font-size: 20px; cursor: pointer; padding: 0 2px;
+    }
+    .btn {
+      padding: 10px 14px; border: none; border-radius: 10px;
+      font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .footer-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-row">
+      <div>
+        <strong>هنا مورك</strong>
+        <div style="font-size:12px;opacity:.9">دليل خدمات مورك والمناطق المحيطة</div>
+      </div>
+      <select id="regionSelect" class="pin-select" aria-label="اختيار المنطقة">
+        <option value="morek">📍 مورك</option>
+        <option value="surroundings">📍 المناطق المحيطة</option>
+      </select>
+    </div>
+    <div class="daily-bar">
+      <div class="daily-chip" id="wWeather">الطقس: بانتظار التحديث</div>
+      <div class="daily-chip" id="wFx">التصريف: بانتظار التحديث</div>
+      <div class="daily-chip" id="wPrayer">الأذان: بانتظار التحديث</div>
+      <div class="daily-chip" id="wHoliday">العطل: بانتظار التحديث</div>
+    </div>
+  </header>
+
+  <section class="admin-card">
+    <div class="badge-row">
+      <span class="logo-box">
+        <img src="assets/logos/hona_morek_logo.png" alt="لوغو" onerror="this.style.display='none'" style="height:22px" />
+        <span>لوغو — هنا مورك</span>
+      </span>
+      <strong>إدارة التطبيق — هنا مورك</strong>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-wa" id="channelLink" href="https://whatsapp.com/channel/REPLACE_WITH_YOUR_CHANNEL" target="_blank">
+        انضم لقناة واتساب للأخبار
+      </a>
+      <button class="btn btn-dark" onclick="openInviteModal()">إضافة محل / خدمة مجاناً</button>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="details">التفاصيل</button>
+    <button class="tab-btn" data-tab="services">الخدمات</button>
+    <button class="tab-btn" data-tab="index">الفهرس</button>
+    <button class="tab-btn" data-tab="announcements">الإعلانات</button>
+  </nav>
+
+  <section id="details" class="panel active">
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <label>1. القطاع</label>
+          <select id="sectorSelect" onchange="onSectorChange()">
+            <option value="">اختر القطاع</option>
+            <option>طريق كفرزيتا</option>
+            <option>شرقي الأوستراد</option>
+            <option>الحي الجنوبي</option>
+            <option>الحي الشمالي</option>
+          </select>
+        </div>
+        <div>
+          <label>2. الخدمة</label>
+          <select id="serviceSelect" onchange="onServiceChange()">
+            <option value="">اختر الخدمة</option>
+          </select>
+        </div>
+        <div>
+          <label>نوع الخدمة (للربط)</label>
+          <select id="serviceTypeSelect" onchange="onServiceTypeChange()">
+            <option value="">اختر النوع</option>
+            <option value="طبي">طبي</option>
+            <option value="تعليمي">تعليمي</option>
+            <option value="خدمي">خدمي</option>
+            <option value="خدمات محلية">خدمات محلية</option>
+          </select>
+        </div>
+        <div>
+          <label>3. تصنيف الخدمة</label>
+          <select id="categorySelect">
+            <option value="">اختر التصنيف</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label>4. اسم الخدمة</label>
+        <input id="serviceNameInput" value="بانتظار التحديث" />
+      </div>
+      <div style="margin-top:10px">
+        <label>ملاحظات / نص إضافي</label>
+        <textarea rows="3" placeholder="اكتب نصاً أو ملاحظة إضافية هنا..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="panel">
+    <div id="servicesList"></div>
+  </section>
+
+  <section id="index" class="panel">
+    <div class="card">
+      <h3>البلدية</h3>
+      <div>الخدمة: خدمات بلدية</div>
+      <div>العنوان: مورك — العنوان المثبت</div>
+      <div>رقم التواصل: بانتظار التحديث</div>
+    </div>
+    <div class="card">
+      <h3>مخفر الشرطة</h3>
+      <div>الخدمة: أمن عام</div>
+      <div>العنوان: مورك — العنوان المثبت</div>
+      <div>رقم التواصل: بانتظار التحديث</div>
+    </div>
+  </section>
+
+  <section id="announcements" class="panel">
+    <div class="card">
+      <h3>الخدمات الحاصلة على 5 نجوم (تلقائي)</h3>
+      <div id="fiveStarList">لا توجد خدمات بـ 5 نجوم حتى الآن.</div>
+    </div>
+    <div class="card">
+      <h3>صفحة الإدارة وشام كاش</h3>
+      <div class="logo-box">
+        <img src="assets/logos/shamcash_logo.png" alt="لوغو شام كاش" onerror="this.style.display='none'" style="height:22px" />
+        <span>لوغو — شام كاش</span>
+      </div>
+      <p style="font-size:13px;margin-top:8px">للتواصل المباشر مع الإدارة: 963988656376</p>
+    </div>
+  </section>
+
+  <div class="footer-bar">
+    <a class="btn btn-wa" style="text-align:center" href="https://whatsapp.com/channel/REPLACE_WITH_YOUR_CHANNEL" target="_blank">قناة واتساب</a>
+    <button class="btn btn-dark" onclick="openInviteModal()">إضافة محل مجاناً</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "hona_morek_services_v1";
+    const SERVICES_AFTER_SECTOR = [
+      "محال تجارية","صيدليات","صالات أفراح","بقالية","معاهد","أفران",
+      "سوبر ماركت","مراكز الغاز","مدارس","مساجد","خدمة الانترنت والجوال",
+      "ورشات عمل","أرقام خدمة","سوق الفستق"
+    ];
+    const COMMERCIAL_17 = [
+      "ألبسة","أحذية","مكياج واكسسوارات","مكتبة","تصوير","منظفات",
+      "مفروشات","حلويات ومعجنات","مطاعم","بزورية","محطات وقود",
+      "مغاسل سيارات","مكاتب عقارية","محلات الصرافة","أدوات منزلية وكهربائية",
+      "طاحونة","معصرة زيتون"
+    ];
+    const TYPE_MAP = {
+      "طبي": ["الدكتور","العيادة","المستوصف","المشفى","النقطة الطبية","أخرى"],
+      "تعليمي": ["مدارس","معاهد","مدارس خاصة","روضة","أخرى"],
+      "خدمي": ["ورشات عمل","أرقام خدمة","أخرى"],
+      "خدمات محلية": ["محال تجارية","أخرى"]
+    };
+
+    const servicesData = [
+      { id: 1, name: "بانتظار التحديث", sector: "طريق كفرزيتا", address: "بانتظار التحديث", ratings: [5,5,5,5,5], shamcash: true },
+      { id: 2, name: "بانتظار التحديث", sector: "الحي الشمالي", address: "بانتظار التحديث", ratings: [4,5,4], shamcash: true }
+    ];
+
+    function loadServices() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        servicesData.splice(0, servicesData.length, ...parsed);
+      }
+    }
+
+    function saveServices() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(servicesData));
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "announcements") renderFiveStars();
+      });
+    });
+
+    function onSectorChange() {
+      const s = document.getElementById("sectorSelect").value;
+      const sel = document.getElementById("serviceSelect");
+      sel.innerHTML = '<option value="">اختر الخدمة</option>';
+      if (!s) return;
+      SERVICES_AFTER_SECTOR.forEach(item => {
+        const opt = document.createElement("option");
+        opt.textContent = item;
+        sel.appendChild(opt);
+      });
+    }
+
+    function onServiceChange() {
+      const svc = document.getElementById("serviceSelect").value;
+      const cat = document.getElementById("categorySelect");
+      if (svc === "محال تجارية") {
+        cat.innerHTML = COMMERCIAL_17.map(c => `<option>${c}</option>`).join("");
+      }
+    }
+
+    function onServiceTypeChange() {
+      const t = document.getElementById("serviceTypeSelect").value;
+      const cat = document.getElementById("categorySelect");
+      const list = TYPE_MAP[t] || [];
+      cat.innerHTML = '<option value="">اختر التصنيف</option>' + list.map(c => `<option>${c}</option>`).join("");
+    }
+
+    function rateService(id, stars) {
+      const item = servicesData.find(x => x.id === id);
+      if (!item) return;
+      item.ratings.push(stars);
+      saveServices();
+      renderServices();
+      renderFiveStars();
+    }
+
+    function avg(arr) {
+      return arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length) : 0;
+    }
+
+    function renderServices() {
+      const box = document.getElementById("servicesList");
+      box.innerHTML = servicesData.map(item => {
+        const average = avg(item.ratings);
+        return `
+          <div class="card">
+            <div class="badge-row" style="justify-content:space-between">
+              <span class="logo-box">لوغو</span>
+              ${item.shamcash ? '<span class="logo-box">لوغو — شام كاش</span>' : ''}
+            </div>
+            <h4 style="margin:8px 0 4px">${item.name}</h4>
+            <div style="font-size:13px;color:#475569">القطاع: ${item.sector}</div>
+            <label style="display:block;margin-top:8px;font-size:13px">العنوان التفصيلي</label>
+            <input value="${item.address}" onchange="updateAddress(${item.id}, this.value)" />
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">
+              <div class="stars">
+                ${[1,2,3,4,5].map(n => `<button onclick="rateService(${item.id},${n})">${n <= Math.round(average) ? '⭐' : '☆'}</button>`).join('')}
+              </div>
+              <small>${average.toFixed(1)} / 5 (${item.ratings.length})</small>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateAddress(id, val) {
+      const item = servicesData.find(x => x.id === id);
+      if (item) {
+        item.address = val;
+        saveServices();
+      }
+    }
+
+    function renderFiveStars() {
+      const winners = servicesData.filter(x => avg(x.ratings) === 5 && x.ratings.length >= 5);
+      const box = document.getElementById("fiveStarList");
+      box.innerHTML = winners.length
+        ? winners.map(w => `<div style="padding:6px 0">⭐ ${w.name} — ${w.address}</div>`).join("")
+        : "لا توجد خدمات بـ 5 نجوم حتى الآن.";
+    }
+
+    function openInviteModal() {
+      const msg = `مرحباً 👋 نحن فريق هنا مورك، نعمل على تجهيز دليل الخدمات المحلي في مدينة مورك ومحيطها.\nيسعدنا إضافة محلك/خدمتك مجاناً في التطبيق، يرجى إرسال البيانات التالية:\nاسم المحل أو الخدمة:\nالقطاع: (طريق كفرزيتا / شرقي الأوستراد / الحي الجنوبي / الحي الشمالي)\nنوع الخدمة: (طبية / تعليمية / اجتماعية / ترفيهية / خدمية)\nتصنيف الخدمة: (مطاعم / بقاليات / أفران / مكتبة / صالات أفراح / صالونات حلاقة / حلويات أو معجنات / ألبسة وأحذية / خضار وفواكه / نقاط طبية / مساجد / مدارس / خدمات أخرى)\nرقم التواصل (واتساب / اتصال):\nالعنوان / الموقع التفصيلي:\nرابط الموقع على الخريطة (إن وُجد):\nصورة اللوغو الخاص بالمحل:\nلإرسال البيانات أو الاستفسار، تواصل مباشرة مع إدارة التطبيق على الرقم: 963988656376.`;
+      navigator.clipboard?.writeText(msg);
+      alert("تم نسخ رسالة إضافة المحل/الخدمة إلى الحافظة، يمكنك إرسالها على الرقم 963988656376.");
+    }
+
+    loadServices();
+    renderServices();
+    renderFiveStars();
+  </script>
+</body>
+</html>
