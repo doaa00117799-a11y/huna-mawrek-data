@@ -1,8 +1,0 @@
-hona-morek-app/
-├── index.html
-├── config/
-│   └── hona-morek.config.json
-└── assets/
-    └── logos/
-        ├── hona_morek_logo.png
-        └── shamcash_logo.png
